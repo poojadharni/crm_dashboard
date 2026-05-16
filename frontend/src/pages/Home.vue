@@ -2,37 +2,38 @@
   <div class="p-4 bg-gray-100 min-h-screen">
 
     <!-- HEADER -->
-    <div class="flex justify-between items-center mb-4 bg-[#2c4a63] text-white px-4 py-3 rounded-lg">
-      <h1 class="text-lg font-semibold">
+    <div
+      class="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4 mb-4 bg-[#2c4a63] text-white px-4 py-3 rounded-lg">
+
+      <!-- TITLE -->
+      <h1 class="text-lg font-semibold text-center lg:text-left">
         📞 Telecalling Dashboard
       </h1>
 
-      <div class="flex items-center gap-3">
+      <!-- RIGHT SECTION -->
+      <div class="flex flex-col sm:flex-row sm:flex-wrap items-center gap-3 w-full lg:w-auto">
 
-        <!-- NEW CALL -->
-        <button class="bg-blue-500 text-xs px-3 py-1 rounded">
-          + New Call
-        </button>
 
         <!-- DATE FILTER -->
-        <div class="flex items-center gap-2">
+        <div class="flex flex-col sm:flex-row items-center gap-2 w-full sm:w-auto">
 
           <!-- FROM DATE -->
-          <input type="date" v-model="fromDate" class="text-black text-xs px-2 py-1 rounded border" />
+          <input type="date" v-model="fromDate" class="text-black text-xs px-2 py-2 rounded border w-full sm:w-auto" />
 
           <!-- TO DATE -->
-          <input type="date" v-model="toDate" class="text-black text-xs px-2 py-1 rounded border" />
+          <input type="date" v-model="toDate" class="text-black text-xs px-2 py-2 rounded border w-full sm:w-auto" />
 
           <!-- APPLY FILTER -->
-          <button @click="fetchDashboardData" class="bg-gray-500 text-xs px-3 py-1 rounded">
+          <button @click="activeButton = 'filter'; fetchDashboardData()" :class="[
+            activeButton === 'filter'
+              ? 'bg-blue-500'
+              : 'bg-gray-500',
+            'text-xs px-3 py-2 rounded w-full sm:w-auto transition duration-200 text-white'
+          ]">
             Apply Filter
           </button>
 
         </div>
-
-        <!-- PROFILE -->
-        <div class="w-8 h-8 bg-white rounded-full"></div>
-
       </div>
     </div>
 
@@ -261,6 +262,8 @@ import { ref, onMounted } from "vue";
 /* =========================
    DATE FILTER
 ========================= */
+const activeButton = ref("")
+
 const fromDate = ref("");
 const toDate = ref("");
 
