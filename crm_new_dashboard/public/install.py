@@ -223,7 +223,6 @@ def unpatch_sidebarlink():
         ""
     )
 
-    # Remove click patch
     while START_MARKER in content and END_MARKER in content:
 
         start = content.find(START_MARKER)
