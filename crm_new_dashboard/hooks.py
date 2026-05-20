@@ -23,7 +23,10 @@ app_license = "mit"
 
 # Includes in <head>
 # ------------------
+# app_include_js = "/assets/crm_new_dashboard/js/crm_sidebar.js"
+after_install = "crm_new_dashboard.install.after_install"
 
+before_uninstall = "crm_new_dashboard.install.before_uninstall"
 # include js, css files in header of desk.html
 # app_include_css = "/assets/crm_new_dashboard/css/crm_new_dashboard.css"
 # app_include_js = "/assets/crm_new_dashboard/js/crm_new_dashboard.js"

@@ -9,7 +9,7 @@ const routes = [
 ]
 
 let router = createRouter({
-  history: createWebHistory('/'),
+  history: createWebHistory('/telecalling-dashboard'),
   routes,
 })
 
